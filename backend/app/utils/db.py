@@ -130,22 +130,22 @@ WHERE days_ago >= 0
                 "total": today_total,
                 "yesterday_total": yesterday_total,
                 "pct_change": round(100 * today_total / yesterday_total - 100, 1)
-                if yesterday.shape[0] > 0
+                if yesterday.shape[0] > 0 and yesterday_total > 0
                 else None,
                 "week_over_week": round(
                     100 * today_total / last_week["amount"].sum() - 100, 1
                 )
-                if last_week.shape[0] > 0
+                if last_week.shape[0] > 0 and last_week["amount"].sum() > 0
                 else None,
                 "month_over_month": round(
                     100 * today_total / last_month["amount"].sum() - 100, 1
                 )
-                if last_month.shape[0] > 0
+                if last_month.shape[0] > 0 and last_month["amount"].sum() > 0
                 else None,
                 "year_over_year": round(
                     100 * today_total / last_year["amount"].sum() - 100, 1
                 )
-                if last_year.shape[0] > 0
+                if last_year.shape[0] > 0 and last_year["amount"].sum() > 0
                 else None,
             }
 
