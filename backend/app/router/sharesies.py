@@ -26,6 +26,13 @@ def save_data() -> None:
         account="Portfolio",
         amount=con.get_portfolio_value(),
     )
+    save = SavingsRow(
+        time=datetime.now(tz=pytz.timezone("UTC")),
+        platform="Sharesies",
+        account="Save",
+        amount=con.get_save_value(),
+    )
+    db_con.insert(save)
     db_con.insert(portfolio)
 
 
