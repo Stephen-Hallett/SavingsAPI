@@ -88,7 +88,7 @@ SELECT *
 FROM daily_totals
 WHERE days_ago >= 0
         """,
-                (now_nz,),
+                (now_nz.date(),),
             )
             result = cur.fetchall()
             data = pl.from_dicts(result)
@@ -185,7 +185,7 @@ WHERE days_ago >= 0
         FROM daily_totals
         WHERE days_ago >= 0 and days_ago <= %s
                 """,
-                (now_nz, history_days),
+                (now_nz.date(), history_days),
             )
             result = cur.fetchall()
             data = pl.from_dicts(result)
